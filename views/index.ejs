@@ -1,0 +1,53 @@
+<div class="author">
+    <h1 class="author__heading">Hey, I'm Sravan.</h1>
+   <!-- <p class="author__body">Aspiring Security Researcher.</p> -->
+</div>
+
+<div class="rotating-text">
+    <span class="cd-words-wrapper">
+        <b class="is-visible">Aspiring Cybersecurity Researcher.</b>
+        <b class="is-hidden">A Developer.</b>
+        <b class="is-hidden">A Writer.</b>
+        <b class="is-hidden">An Astronomy Enthusiast.</b>
+    </span>
+</div>
+
+<img src="../img/hero-image.jpg" alt="god touching adam's hand" class="hero-image" width="981" height="528">
+
+  
+  <section class="articles">
+    <h2 class="articles__heading">Latest Posts</h2>
+  
+    <ul class="article-ul">
+      <% data.forEach(post => { %>
+        <li>
+          <a href="/post/<%= post._id %>">
+            <span><%= post.title %></span>
+            <span class="article-list__date"><%= post.createdAt.toDateString() %></span>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  
+  
+    <% if (nextPage !== null) { %>
+      <a href="/?page=<%= nextPage %>" class="pagination">&lt; View Older Posts</a>
+    <% } %>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const words = document.querySelectorAll('.cd-words-wrapper b');
+    let currentIndex = 0;
+
+    function rotateText() {
+        words[currentIndex].classList.remove('is-visible');
+        words[currentIndex].classList.add('is-hidden');
+        currentIndex = (currentIndex + 1) % words.length;
+        words[currentIndex].classList.remove('is-hidden');
+        words[currentIndex].classList.add('is-visible');
+    }
+
+    setInterval(rotateText, 2000); // Change text every 3 seconds
+});
+  </script>
